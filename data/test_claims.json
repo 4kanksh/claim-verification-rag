@@ -1,0 +1,27 @@
+[
+  {
+    "id": "c1",
+    "claim": "Oracle is laying off 5,000 employees to focus on AI.",
+    "expected_verdict": "Likely True"
+  },
+  {
+    "id": "c2",
+    "claim": "Coinbase is hiring 1,200 new employees.",
+    "expected_verdict": "Likely False"
+  },
+  {
+    "id": "c3",
+    "claim": "LinkedIn laid off 4,000 employees.",
+    "expected_verdict": "Likely False"
+  },
+  {
+    "id": "c4",
+    "claim": "Microsoft laid off 1,900 employees in its gaming division.",
+    "expected_verdict": "Likely True"
+  },
+  {
+    "id": "c5",
+    "claim": "Apple laid off 2,000 employees.",
+    "expected_verdict": "Insufficient Evidence"
+  }
+]

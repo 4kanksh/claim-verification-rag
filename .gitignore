@@ -1,0 +1,44 @@
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+env/
+
+# Environment variable files
+.env
+.env.local
+.env.*.local
+
+# Chroma vector database persistence directory
+backend/chroma_db/
+chroma_db/
+*.sqlite3
+
+# Embedding model cache directories
+.cache/
+huggingface/
+.huggingface/
+
+# Frontend build artifacts
+node_modules/
+dist/
+build/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# IDE/editor folders
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files or temp output directories
+*.log
+logs/
+temp/
+tmp/
