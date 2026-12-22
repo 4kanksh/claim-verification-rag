@@ -40,11 +40,17 @@ ClaimCheck is a Retrieval-Augmented Generation (RAG) web application designed to
 GEMINI_API_KEY=your_key_here
 # Optional: tried when the first key is rate-limited
 GEMINI_API_KEY_BACKUP=your_second_key
+# Optional free fallback (https://console.groq.com/keys), used when Gemini is limited or refused
+GROQ_API_KEY=your_groq_key
 ```
-   When a key hits its limit, the backend moves straight to the next key, then to
-   `gemini-2.5-flash-lite` (which has a separate quota), and skips the exhausted pair for 60 seconds.
-   Change the order with `GEMINI_MODELS` (comma-separated). If every option is rate-limited, the API
-   answers `429` and the page says so.
+   You need at least one of `GEMINI_API_KEY` or `GROQ_API_KEY`. The backend tries, in order:
+   `gemini-2.5-flash` on each Gemini key, `gemini-2.5-flash-lite` (a separate quota), then Groq
+   (`llama-3.3-70b-versatile`, `openai/gpt-oss-120b`, `llama-3.1-8b-instant`).
+   An option that is rate-limited is skipped for 60 seconds; one that refuses the key (for example
+   Gemini's "free tier not available for this project") or doesn't know the model is skipped for an hour.
+   Change the order with `GEMINI_MODELS` / `GROQ_MODELS` (comma-separated). Cerebras is also supported
+   with `CEREBRAS_API_KEY`, though it now needs a payment method. If every option is rate-limited the API
+   answers `429`; if every option fails for other reasons it answers `503`. The page shows the message.
 
 3. **Build the vector database:**
 ```bash

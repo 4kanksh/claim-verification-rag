@@ -20,6 +20,9 @@ services:
       # Optional: a second key, tried when the first is rate-limited.
       - key: GEMINI_API_KEY_BACKUP
         sync: false
+      # Free fallback, used when every Gemini option is rate-limited or refused.
+      - key: GROQ_API_KEY
+        sync: false
       # Comma-separated list of allowed front-end origins, e.g. https://your-app.vercel.app
       - key: ALLOWED_ORIGINS
         sync: false
