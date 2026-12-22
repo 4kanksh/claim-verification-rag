@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: claimcheck-backend
+    runtime: python
+    plan: free
+    rootDir: .
+    # Build the vector database during the build, so every deploy ships with it
+    # (Render's free disk is wiped on restart, but build output is part of the deploy).
+    buildCommand: pip install -r backend/requirements.txt && python scripts/ingest.py
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      # Keep the embedding model inside the project so the copy downloaded at build time is reused at runtime.
+      - key: HF_HOME
+        value: /opt/render/project/src/.hf_cache
+      - key: GEMINI_API_KEY
+        sync: false
+      # Optional: a second key, tried when the first is rate-limited.
+      - key: GEMINI_API_KEY_BACKUP
+        sync: false
+      # Comma-separated list of allowed front-end origins, e.g. https://your-app.vercel.app
+      - key: ALLOWED_ORIGINS
+        sync: false

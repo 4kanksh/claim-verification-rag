@@ -38,7 +38,13 @@ ClaimCheck is a Retrieval-Augmented Generation (RAG) web application designed to
    Create a `.env` file in the project root:
 ```
 GEMINI_API_KEY=your_key_here
+# Optional: tried when the first key is rate-limited
+GEMINI_API_KEY_BACKUP=your_second_key
 ```
+   When a key hits its limit, the backend moves straight to the next key, then to
+   `gemini-2.5-flash-lite` (which has a separate quota), and skips the exhausted pair for 60 seconds.
+   Change the order with `GEMINI_MODELS` (comma-separated). If every option is rate-limited, the API
+   answers `429` and the page says so.
 
 3. **Build the vector database:**
 ```bash

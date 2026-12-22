@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 
+// Set VITE_API_URL on Vercel to the Render back end, e.g. https://claimcheck-backend.onrender.com
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '');
+
 function App() {
   const [claim, setClaim] = useState('');
   const [loading, setLoading] = useState(false);
@@ -15,12 +18,15 @@ function App() {
     setError(null);
 
     try {
-      const response = await fetch('http://localhost:8000/api/verify', {
+      const response = await fetch(`${API_URL}/api/verify`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ claim }),
       });
-      if (!response.ok) throw new Error('Failed to verify claim');
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        throw new Error(body?.detail || 'Failed to verify claim');
+      }
       
       const data = await response.json();
       setResult(data);
