@@ -84,7 +84,7 @@ function useServerStatus() {
 
 function sectionTitle(text, id) {
   return (
-    <h2 id={id} className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3 scroll-mt-20">
+    <h2 id={id} className="text-xs font-semibold uppercase tracking-wider text-blue-700 mb-3 scroll-mt-20">
       {text}
     </h2>
   );
@@ -143,11 +143,11 @@ function App() {
   const s = STATUS[status];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col">
+    <div className="min-h-screen bg-[#F1F5FB] text-slate-900 font-sans flex flex-col">
       {/* Top bar */}
-      <header className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-slate-200">
+      <header className="sticky top-0 z-10 bg-white border-b-2 border-blue-600">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <a href="/" className="font-semibold tracking-tight">
+          <a href="/" className="font-semibold tracking-tight text-[#0F2A4A]">
             ClaimCheck <span className="text-blue-600">AI</span>
           </a>
           <nav className="flex items-center gap-5 text-sm text-slate-600">
@@ -160,8 +160,8 @@ function App() {
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 grid gap-8 lg:grid-cols-3">
         {/* Main column */}
         <div className="lg:col-span-2 space-y-8 min-w-0">
-          <section>
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">Check a claim against trusted sources</h1>
+          <section className="rounded-lg bg-blue-600/5 border border-blue-100 px-5 py-6">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#0F2A4A]">Check a claim against trusted sources</h1>
             <p className="mt-2 text-slate-600 max-w-2xl">
               ClaimCheck retrieves the most relevant passages from a curated set of news articles and has a language
               model judge each one, so every verdict comes with the evidence behind it.
@@ -173,7 +173,7 @@ function App() {
           </section>
 
           {/* Input */}
-          <section className="bg-white rounded-lg border border-slate-200 p-5">
+          <section className="bg-white rounded-lg border border-slate-200 border-t-[3px] border-t-blue-600 p-5 shadow-sm">
             <form onSubmit={handleCheck} className="flex flex-col sm:flex-row gap-3">
               <input
                 type="text"
@@ -204,7 +204,7 @@ function App() {
                     type="button"
                     onClick={() => setClaim(example)}
                     disabled={loading}
-                    className={`text-left text-xs sm:text-sm px-2.5 py-1 rounded-md border transition-colors disabled:opacity-50 ${claim === example ? 'bg-blue-50 border-blue-300 text-blue-700' : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'}`}
+                    className={`text-left text-xs sm:text-sm px-2.5 py-1 rounded-md border transition-colors disabled:opacity-50 ${claim === example ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800'}`}
                   >
                     {example}
                   </button>
@@ -294,13 +294,13 @@ function App() {
             <div className="bg-white rounded-lg border border-slate-200 overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-xs text-slate-500 border-b border-slate-200">
+                  <tr className="text-left text-xs text-[#0F2A4A] bg-blue-50 border-b border-blue-100">
                     <th className="px-4 py-2.5 font-medium">Company</th>
                     <th className="px-4 py-2.5 font-medium">Publication</th>
                     <th className="px-4 py-2.5 font-medium">Headline</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 [&>tr:nth-child(even)]:bg-slate-50/70">
                   {KNOWLEDGE_BASE.map((a) => (
                     <tr key={a.title}>
                       <td className="px-4 py-2.5 text-slate-900 whitespace-nowrap">{a.company}</td>
@@ -321,12 +321,12 @@ function App() {
         <aside className="space-y-8">
           <section>
             {sectionTitle('How it works', 'how-it-works')}
-            <ol className="bg-white rounded-lg border border-slate-200 divide-y divide-slate-100">
+            <ol className="bg-white rounded-lg border border-slate-200 border-l-[3px] border-l-blue-600 divide-y divide-slate-100">
               {STEPS.map((step, i) => (
                 <li key={step.name} className="p-4 flex gap-3">
-                  <span className="font-mono text-xs text-slate-400 pt-0.5">0{i + 1}</span>
+                  <span className="shrink-0 h-6 w-6 rounded-full bg-blue-600 text-white text-xs font-semibold flex items-center justify-center">{i + 1}</span>
                   <div>
-                    <p className="text-sm font-medium text-slate-900">{step.name}</p>
+                    <p className="text-sm font-medium text-[#0F2A4A]">{step.name}</p>
                     <p className="text-sm text-slate-600 mt-0.5 leading-relaxed">{step.text}</p>
                   </div>
                 </li>
@@ -336,7 +336,7 @@ function App() {
 
           <section>
             {sectionTitle('Reading the verdict')}
-            <div className="bg-white rounded-lg border border-slate-200 p-4 space-y-3">
+            <div className="bg-white rounded-lg border border-slate-200 border-l-[3px] border-l-blue-600 p-4 space-y-3">
               {VERDICTS.map((v) => (
                 <div key={v.label} className="flex gap-3">
                   <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${v.dot}`} />
@@ -354,11 +354,11 @@ function App() {
         </aside>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-xs text-slate-500">
+      <footer className="bg-[#0F2A4A]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-xs text-slate-300">
           <span>Built by Akanksh Singh</span>
           <span className="font-mono">FastAPI · ChromaDB · Sentence-Transformers · React · Render + Vercel</span>
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className="hover:text-slate-900">Source on GitHub</a>
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className="text-white hover:underline">Source on GitHub</a>
         </div>
       </footer>
     </div>
