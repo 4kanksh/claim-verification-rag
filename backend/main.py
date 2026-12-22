@@ -228,8 +228,8 @@ Schema:
         except NoProviderAvailable as e:
             print(f"No AI provider available: {e}")
             if e.all_rate_limited:
-                raise HTTPException(status_code=429, detail="Limit reached: the free AI quota for this demo is used up right now. Please try again in a minute.")
-            raise HTTPException(status_code=503, detail="Limit reached: this demo has used up its free AI quota for now. Please try again later.")
+                raise HTTPException(status_code=429, detail="Limit reached: this live demo runs on a free AI API tier, and its per-minute quota is used up. The app itself is working fine. Please try again in a minute.")
+            raise HTTPException(status_code=503, detail="Limit reached: this live demo runs on a free AI API tier, and its usage quota is used up for now. The app itself is working fine. Please try again later.")
 
 @app.post("/api/verify", response_model=VerificationResponse)
 async def verify_claim(request: ClaimRequest):
