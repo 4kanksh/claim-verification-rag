@@ -2,6 +2,12 @@
 
 ClaimCheck is a Retrieval-Augmented Generation (RAG) web application designed to evaluate user-submitted claims against a trusted corpus of text articles. It retrieves relevant evidence and uses a Large Language Model to classify the evidence and output a final verdict with a confidence score.
 
+**Live demo:** [claim-verification-rag.vercel.app](https://claim-verification-rag.vercel.app)
+
+![ClaimCheck home page with the claim form, example claims, how it works and the knowledge base](docs/screenshots/home.png)
+
+![A verified claim showing a Likely True verdict, a confidence score and the supporting evidence with reasoning](docs/screenshots/result.png)
+
 ## 🛠️ Tech Stack
 
 ### Backend
