@@ -3,6 +3,15 @@ import React, { useState } from 'react';
 // Set VITE_API_URL on Vercel to the Render back end, e.g. https://claimcheck-backend.onrender.com
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '');
 
+// One-click examples: a mix of claims the knowledge base supports, contradicts, and doesn't cover.
+const EXAMPLE_CLAIMS = [
+  'Oracle is laying off 5,000 employees to focus on AI.',
+  'Microsoft laid off 1,900 employees in its gaming division.',
+  'Coinbase is hiring 1,200 new employees.',
+  'LinkedIn laid off 4,000 employees.',
+  'Apple laid off 2,000 employees.',
+];
+
 function App() {
   const [claim, setClaim] = useState('');
   const [loading, setLoading] = useState(false);
@@ -63,6 +72,9 @@ function App() {
           <p className="text-slate-500 text-lg max-w-2xl mx-auto">
             Verify claims against our trusted knowledge base using semantic search and reasoning.
           </p>
+          <p className="text-slate-400 text-sm">
+            Knowledge base: 2026 news on layoffs at Citi, Coinbase, LinkedIn, Microsoft and Oracle.
+          </p>
         </div>
 
         {/* Input Card */}
@@ -73,7 +85,7 @@ function App() {
               value={claim}
               onChange={(e) => setClaim(e.target.value)}
               placeholder="Enter a claim to verify... (e.g., 'Oracle is laying off 5000 employees')"
-              className="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+              className="flex-1 px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
             />
             <button
               type="submit"
@@ -88,6 +100,20 @@ function App() {
               ) : 'Verify Claim'}
             </button>
           </form>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="text-sm text-slate-500">Try an example:</span>
+            {EXAMPLE_CLAIMS.map((example) => (
+              <button
+                key={example}
+                type="button"
+                onClick={() => setClaim(example)}
+                disabled={loading}
+                className={`text-sm px-3 py-1.5 rounded-full border transition-colors disabled:opacity-50 ${claim === example ? 'bg-blue-50 border-blue-300 text-blue-700' : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'}`}
+              >
+                {example}
+              </button>
+            ))}
+          </div>
           {error && <p className="text-rose-500 mt-4 text-sm font-medium">{error}</p>}
         </div>
 
