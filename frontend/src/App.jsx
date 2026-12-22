@@ -146,8 +146,8 @@ function App() {
     <div className="min-h-screen bg-[#F6F7F4] text-slate-900 font-sans flex flex-col">
       {/* Top bar */}
       <header className="sticky top-0 z-10 bg-white border-b-2 border-teal-700">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <a href="/" className="font-semibold tracking-tight text-[#134E4A]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <a href="/" className="text-xl font-bold tracking-tight text-[#134E4A]">
             ClaimCheck <span className="text-teal-700">AI</span>
           </a>
           <nav className="flex items-center gap-5 text-sm text-slate-600">
