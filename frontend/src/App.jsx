@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 // Set VITE_API_URL on Vercel to the Render back end, e.g. https://claimcheck-backend.onrender.com
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '');
-const REPO_URL = 'https://github.com/4kanksh/claim-verification-rag';
+const REPO_URL = 'https://github.com/4kanksh/claimcheck-ai';
 
 // One-click examples: a mix of claims the knowledge base supports, contradicts, and doesn't cover.
 const EXAMPLE_CLAIMS = [
